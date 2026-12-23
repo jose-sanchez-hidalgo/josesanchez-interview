@@ -13,34 +13,14 @@
 // Input:  [0]
 // Output: [0]
 
-// Implement:
-
-// Not the right answer
-
-public void MoveZeroes(int[] nums)
-{
-    int[] zeroes = new int[]();
-
-    for (int i = 0; i < nums.Length; i++)
-    {
-        if (nums[i] != 0)
-            zeroes[i] = nums[i];
-    }
-    for (int i = zeroes.Length; i < nums.Length; i++)
-    {
-        zeroes[i] = 0;
-    }
-    nums = zeroes;
-}
-
-
+// Copy non-zero elements forward in order, then fill the remaining positions with zeros.
+// Time O(n), extra space O(1).
 public void MoveZeroes(int[] nums)
 {
     if (nums == null || nums.Length == 0)
         return;
-    int counter = 0;
 
-    // Now keep swapping until all zeroes has been counted
+    int counter = 0;
     for (int i = 0; i < nums.Length; i++)
     {
         if (nums[i] != 0)
@@ -49,10 +29,11 @@ public void MoveZeroes(int[] nums)
             counter++;
         }
     }
-    while (counter>=0)
+
+    while (counter < nums.Length)
     {
         nums[counter] = 0;
-        counter--;
+        counter++;
     }
 }
 // Constraints:

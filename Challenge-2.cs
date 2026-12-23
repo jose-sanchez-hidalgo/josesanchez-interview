@@ -15,19 +15,20 @@
 // Input:  [1, 1, 1, 3, 3, 4, 3, 2, 4, 2]
 // Output: true
 
-// Implement:
-using System.Net;
+using System.Collections.Generic;
 
+// Store each value in the dictionary and stop when a key is already present.
+// Expected time O(n), extra space O(n).
 public bool ContainsDuplicate(int[] nums)
 {
     Dictionary<int, int> freq = new Dictionary<int, int>();
     foreach (var n in nums)
     {
-        if (!freq.TryAdd(n))
+        if (!freq.TryAdd(n, 1))
         {
-            return false;
+            return true;
         }
     }
-    return freq.Count == nums.Length;
-    // Your code
+
+    return false;
 }
